@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'core/api/graphql_client.dart';
 import 'core/constants/app_sizes.dart';
 import 'core/theme/app_theme.dart';
@@ -37,6 +38,15 @@ class FindsApp extends StatelessWidget {
           navigatorKey: navigatorKey,
           debugShowCheckedModeBanner: false,
           theme: AppTheme.lightTheme,
+          // Locale française : dates au format jj/mm/aaaa (sélecteur de date,
+          // saisie manuelle) et libellés Material en français.
+          locale: const Locale('fr', 'FR'),
+          supportedLocales: const [Locale('fr', 'FR')],
+          localizationsDelegates: const [
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
           builder: (context, child) {
             final mediaQuery =
                 MediaQuery.maybeOf(context) ??
