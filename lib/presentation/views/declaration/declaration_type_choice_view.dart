@@ -66,44 +66,22 @@ class DeclarationTypeChoiceView extends StatelessWidget {
 
               const SizedBox(height: AppSizes.spaceXl),
 
-              // 2. Badge "Que souhaitez-vous déclarer ?"
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSizes.spaceSm,
-                  vertical: AppSizes.spaceXxsm + 2,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColors.primarySoft,
-                  borderRadius: BorderRadius.circular(AppSizes.radiusL),
-                ),
-                child: const Text(
-                  'QUE SOUHAITEZ-VOUS DÉCLARER ?',
-                  style: TextStyle(
-                    fontSize: AppSizes.fontXxsm,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 0.5,
-                    color: AppColors.primary,
-                  ),
+              // 2. Titre "Que souhaitez-vous déclarer ?"
+              const Text(
+                'QUE SOUHAITEZ-VOUS DÉCLARER ?',
+                style: TextStyle(
+                  fontSize: AppSizes.fontL,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.5,
+                  color: Colors.black,
                 ),
               ),
 
               const SizedBox(height: AppSizes.spaceMd - 2),
 
-              // 3. Titre & Description
+              // 3. Description
               const Text(
-                'Que souhaitez-vous déclarer ?',
-                style: TextStyle(
-                  fontSize: AppSizes.fontXl,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.textStrong,
-                  height: 1.25,
-                ),
-              ),
-
-              const SizedBox(height: AppSizes.spaceXsm),
-
-              const Text(
-                'Sélectionnez l\'option correspondant à votre situation pour démarrer la démarche sécurisée Finds.',
+                'Choisissez votre situation pour commencer.',
                 style: TextStyle(
                   fontSize: AppSizes.fontSm,
                   color: AppColors.textSubtle,

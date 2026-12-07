@@ -35,6 +35,7 @@ class _ProfileViewState extends State<ProfileView> {
   late int _reputationPoints;
 
   int _declarationsCount = 0;
+  int _activeDeclarationsCount = 0;
   int _matchesCount = 0;
   int _restoredCount = 0;
 
@@ -57,6 +58,42 @@ class _ProfileViewState extends State<ProfileView> {
         }
       });
     }
+  }
+
+  /// Compte les matchs « nouveaux » (même règle que l'onglet Matchs :
+  /// déclaration non résolue, match non accepté/rejeté et pas encore
+  /// confirmé par l'utilisateur) pour le badge de « Mes matchs ».
+  Future<void> _refreshPendingMatches(List declarations) async {
+    final withMatches = declarations
+        .where((d) =>
+            d['statut'] != 'RESOLUE' && ((d['matchesCount'] as int?) ?? 0) > 0)
+        .toList();
+    final results = await Future.wait(
+      withMatches.map(
+        (d) => FindsApiClient.query(
+          GraphQLQueries.declarationMatchesQuery,
+          variables: {'declarationId': d['id']},
+        ),
+      ),
+    );
+    final seen = <String>{};
+    var pending = 0;
+    for (var i = 0; i < withMatches.length; i++) {
+      final decl = withMatches[i];
+      final isDeclarant = decl['type'] == 'PERTE';
+      final List matches =
+          results[i].data?['declarationMatches'] as List? ?? [];
+      for (final m in matches) {
+        final id = m['id'] as String?;
+        if (id == null || !seen.add(id)) continue;
+        if (m['statut'] == 'REJETE' || m['statut'] == 'ACCEPTE') continue;
+        final confirmed = isDeclarant
+            ? m['confirmeParDeclarant'] == true
+            : m['confirmeParTrouveur'] == true;
+        if (!confirmed) pending++;
+      }
+    }
+    FindsApiClient.pendingMatchesCount.value = pending;
   }
 
   Future<void> _fetchStats() async {
@@ -89,8 +126,12 @@ class _ProfileViewState extends State<ProfileView> {
         );
         setState(() {
           _declarationsCount = myDec['meta']?['total'] as int? ?? data.length;
+          _activeDeclarationsCount = data
+              .where((d) => d['statut'] != 'RESOLUE')
+              .length;
           _matchesCount = matches;
         });
+        await _refreshPendingMatches(data);
       }
     } catch (e) {
       debugPrint('[ProfileView] Erreur chargement statistiques : $e');
@@ -444,7 +485,9 @@ class _ProfileViewState extends State<ProfileView> {
                         icon: Icons.description_rounded,
                         title: 'Mes déclarations',
                         subtitle: 'Pièces perdues & trouvées',
-                        badge: '2 actives',
+                        badge: _activeDeclarationsCount > 0
+                            ? '$_activeDeclarationsCount active${_activeDeclarationsCount > 1 ? 's' : ''}'
+                            : null,
                         onTap: () => widget.onNavigateToTab?.call(1),
                       ),
                       const Divider(
@@ -452,14 +495,19 @@ class _ProfileViewState extends State<ProfileView> {
                         indent: 56,
                         color: AppColors.divider,
                       ),
-                      _buildListTile(
-                        icon: Icons.handshake_rounded,
-                        title: 'Mes matchs',
-                        subtitle: 'Correspondances trouvées',
-                        badge: '1 nouveau',
-                        badgeColor: AppColors.primary,
-                        badgeTextColor: Colors.white,
-                        onTap: () => widget.onNavigateToTab?.call(2),
+                      ValueListenableBuilder<int>(
+                        valueListenable: FindsApiClient.pendingMatchesCount,
+                        builder: (_, count, _) => _buildListTile(
+                          icon: Icons.handshake_rounded,
+                          title: 'Mes matchs',
+                          subtitle: 'Correspondances trouvées',
+                          badge: count > 0
+                              ? '$count nouveau${count > 1 ? 'x' : ''}'
+                              : null,
+                          badgeColor: AppColors.primary,
+                          badgeTextColor: Colors.white,
+                          onTap: () => widget.onNavigateToTab?.call(2),
+                        ),
                       ),
                     ]),
                     const SizedBox(height: AppSizes.spaceMd),

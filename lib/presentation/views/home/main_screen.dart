@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import '../../../core/api/graphql_client.dart';
 import '../../../core/constants/app_colors.dart';
@@ -28,10 +30,25 @@ class _MainScreenState extends State<MainScreen> {
   int _matchesRefreshToken = 0;
   int _messagesRefreshToken = 0;
 
+  /// Recharge régulièrement les matchs en arrière-plan pour que la pastille
+  /// de l'onglet « Matchs » affiche le nombre de nouveaux matchs sans avoir
+  /// à ouvrir l'onglet.
+  Timer? _matchesPoller;
+
   @override
   void initState() {
     super.initState();
     _currentIndex = widget.initialIndex;
+    _matchesPoller = Timer.periodic(const Duration(seconds: 30), (_) {
+      if (!mounted || _currentIndex == 2) return;
+      setState(() => _matchesRefreshToken++);
+    });
+  }
+
+  @override
+  void dispose() {
+    _matchesPoller?.cancel();
+    super.dispose();
   }
 
   void _onTabTapped(int index) {
@@ -68,6 +85,7 @@ class _MainScreenState extends State<MainScreen> {
       _homeRefreshToken++;
       _declarationsRefreshToken++;
       _profileRefreshToken++;
+      _matchesRefreshToken++;
     });
   }
 
