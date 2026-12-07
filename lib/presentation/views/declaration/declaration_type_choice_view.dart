@@ -66,14 +66,24 @@ class DeclarationTypeChoiceView extends StatelessWidget {
 
               const SizedBox(height: AppSizes.spaceXl),
 
-              // 2. Titre "Que souhaitez-vous déclarer ?"
-              const Text(
-                'QUE SOUHAITEZ-VOUS DÉCLARER ?',
-                style: TextStyle(
-                  fontSize: AppSizes.fontL,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0.5,
-                  color: Colors.black,
+              // 2. Badge "Que souhaitez-vous déclarer ?"
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSizes.spaceSm,
+                  vertical: AppSizes.spaceXxsm + 2,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.primarySoft,
+                  borderRadius: BorderRadius.circular(AppSizes.radiusL),
+                ),
+                child: const Text(
+                  'QUE SOUHAITEZ-VOUS DÉCLARER ?',
+                  style: TextStyle(
+                    fontSize: AppSizes.fontSm,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 0.5,
+                    color: AppColors.primary,
+                  ),
                 ),
               ),
 
