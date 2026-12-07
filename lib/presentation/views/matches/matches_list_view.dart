@@ -429,7 +429,7 @@ class _MatchesListViewState extends State<MatchesListView> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              'RAPPROCHEMENT IA',
+                              'RAPPROCHEMENT',
                               style: TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.bold,
