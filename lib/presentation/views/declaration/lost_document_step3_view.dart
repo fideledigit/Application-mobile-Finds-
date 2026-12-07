@@ -567,31 +567,6 @@ class _LostDocumentStep3ViewState extends State<LostDocumentStep3View> {
                     ),
                     const SizedBox(height: AppSizes.spaceSm - 2),
 
-                    // Legal footnote
-                    const Center(
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.lock_rounded,
-                            size: AppSizes.iconXsm,
-                            color: AppColors.primary,
-                          ),
-                          SizedBox(width: AppSizes.spaceXxsm + 2),
-                          Flexible(
-                            child: Text(
-                              'Connexion sécurisée (HTTPS) • Numéros de document masqués',
-                              style: TextStyle(
-                                fontSize: AppSizes.fontXxsm + 1,
-                                color: AppColors.textSubtle,
-                                fontWeight: FontWeight.w500,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
                     const SizedBox(height: AppSizes.spaceXl),
                   ],
                 ),

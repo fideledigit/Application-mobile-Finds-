@@ -260,31 +260,6 @@ class _FoundDocumentStep2ViewState extends State<FoundDocumentStep2View> {
                       ),
                       const SizedBox(height: AppSizes.spaceSm),
 
-                      // Legal badge
-                      const Center(
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.verified_user_rounded,
-                              size: AppSizes.iconSm,
-                              color: AppColors.primary,
-                            ),
-                            SizedBox(width: AppSizes.spaceXxsm + 2),
-                            Flexible(
-                              child: Text(
-                                'Connexion sécurisée (HTTPS) • Numéros de document masqués',
-                                style: TextStyle(
-                                  fontSize: AppSizes.fontXxsm + 1,
-                                  color: AppColors.textSubtle,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                                textAlign: TextAlign.center,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
                       const SizedBox(height: AppSizes.spaceXxl - 4),
                     ],
                   ),

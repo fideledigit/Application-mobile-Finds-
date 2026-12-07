@@ -619,41 +619,6 @@ class _FoundDocumentStep3ViewState extends State<FoundDocumentStep3View> {
                     ),
                     const SizedBox(height: AppSizes.spaceSm - 2),
 
-                    // Footer legal note
-                    const Center(
-                      child: Column(
-                        children: [
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                Icons.lock_rounded,
-                                size: 14,
-                                color: AppColors.primary,
-                              ),
-                              SizedBox(width: 6),
-                              Text(
-                                'Connexion sécurisée • Numéros masqués',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: AppColors.textSubtle,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ],
-                          ),
-                          SizedBox(height: 2),
-                          Text(
-                            'Votre déclaration est publiée avec le numéro de document partiellement masqué.',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: AppColors.textSubtle,
-                            ),
-                            textAlign: TextAlign.center,
-                          ),
-                        ],
-                      ),
-                    ),
                     const SizedBox(height: 24),
                   ],
                 ),

@@ -66,7 +66,7 @@ class DeclarationTypeChoiceView extends StatelessWidget {
 
               const SizedBox(height: AppSizes.spaceXl),
 
-              // 2. Badge "Démarche citoyenne certifiée"
+              // 2. Badge "Que souhaitez-vous déclarer ?"
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: AppSizes.spaceSm,
@@ -76,25 +76,14 @@ class DeclarationTypeChoiceView extends StatelessWidget {
                   color: AppColors.primarySoft,
                   borderRadius: BorderRadius.circular(AppSizes.radiusL),
                 ),
-                child: const Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.verified_user_rounded,
-                      size: AppSizes.iconSm,
-                      color: AppColors.primary,
-                    ),
-                    SizedBox(width: AppSizes.spaceXxsm + 2),
-                    Text(
-                      'DÉMARCHE CITOYENNE CERTIFIÉE',
-                      style: TextStyle(
-                        fontSize: AppSizes.fontXxsm,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 0.5,
-                        color: AppColors.primary,
-                      ),
-                    ),
-                  ],
+                child: const Text(
+                  'QUE SOUHAITEZ-VOUS DÉCLARER ?',
+                  style: TextStyle(
+                    fontSize: AppSizes.fontXxsm,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 0.5,
+                    color: AppColors.primary,
+                  ),
                 ),
               ),
 
