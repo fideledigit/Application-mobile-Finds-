@@ -130,6 +130,11 @@ class _ProfileViewState extends State<ProfileView> {
               .where((d) => d['statut'] != 'RESOLUE')
               .length;
           _matchesCount = matches;
+          // nombreRestitutions (serveur) ne compte pas les documents
+          // récupérés par le propriétaire : on prend aussi les déclarations
+          // résolues, comme l'écran d'accueil.
+          final resolved = data.where((d) => d['statut'] == 'RESOLUE').length;
+          if (resolved > _restoredCount) _restoredCount = resolved;
         });
         await _refreshPendingMatches(data);
       }
