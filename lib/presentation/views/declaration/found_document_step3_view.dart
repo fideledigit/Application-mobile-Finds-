@@ -1021,7 +1021,7 @@ class _FoundDocumentStep3ViewState extends State<FoundDocumentStep3View> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text(
-                        'Né(e) le / à',
+                        'Né(e) le',
                         style: TextStyle(
                           fontSize: 12,
                           color: AppColors.textSubtle,
@@ -1029,7 +1029,7 @@ class _FoundDocumentStep3ViewState extends State<FoundDocumentStep3View> {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        '${widget.declaration.birthDate} • ${widget.declaration.birthPlace}',
+                        widget.declaration.birthDate,
                         style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.bold,

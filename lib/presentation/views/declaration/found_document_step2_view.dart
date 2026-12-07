@@ -540,39 +540,6 @@ class _FoundDocumentStep2ViewState extends State<FoundDocumentStep2View> {
                     ],
                   ),
                 ),
-                const SizedBox(width: 8),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 5,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(999),
-                    border: Border.all(
-                      color: AppColors.primary.withValues(alpha: 0.3),
-                    ),
-                  ),
-                  child: const Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.lock_rounded,
-                        size: 11,
-                        color: AppColors.primary,
-                      ),
-                      SizedBox(width: 4),
-                      Text(
-                        'Confidentiel',
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.primary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
               ],
             ),
           ),
@@ -629,17 +596,6 @@ class _FoundDocumentStep2ViewState extends State<FoundDocumentStep2View> {
                           label: 'Date de naissance',
                           isRequired: true,
                           suffixIcon: Icons.calendar_today_rounded,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: TextFormField(
-                        controller: _birthPlaceController,
-                        decoration: _ownerFieldDecoration(
-                          label: 'Lieu de naissance',
-                          hint: 'Entrez votre lieu de naissance',
-                          prefixIcon: Icons.location_city_rounded,
                         ),
                       ),
                     ),
@@ -848,7 +804,7 @@ class _FoundDocumentStep2ViewState extends State<FoundDocumentStep2View> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Text(
-          'Description & contexte de découverte',
+          'Description complémentaire',
           style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 6),
@@ -869,7 +825,7 @@ class _FoundDocumentStep2ViewState extends State<FoundDocumentStep2View> {
             maxLines: 3,
             decoration: const InputDecoration(
               hintText:
-                  'Entrez la description du document et les circonstances de découverte',
+                  'Ex : Document en bon état, trouvé près du marché…',
               border: InputBorder.none,
               contentPadding: EdgeInsets.all(14),
             ),

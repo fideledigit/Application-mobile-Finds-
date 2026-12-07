@@ -622,43 +622,10 @@ class _LostDocumentStep2ViewState extends State<LostDocumentStep2View> {
                       ),
                       SizedBox(height: 2),
                       Text(
-                        'Nom, prénom, date et lieu de naissance',
+                        'Nom, prénom et date de naissance',
                         style: TextStyle(
                           fontSize: AppSizes.fontXxsm + 1.5,
                           color: AppColors.textSubtle,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: AppSizes.spaceXsm),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSizes.spaceXsm,
-                    vertical: 5,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(999),
-                    border: Border.all(
-                      color: AppColors.primary.withValues(alpha: 0.3),
-                    ),
-                  ),
-                  child: const Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.lock_rounded,
-                        size: AppSizes.iconXxsm - 1,
-                        color: AppColors.primary,
-                      ),
-                      SizedBox(width: AppSizes.spaceXxsm),
-                      Text(
-                        'Confidentiel',
-                        style: TextStyle(
-                          fontSize: AppSizes.fontXxsm,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.primary,
                         ),
                       ),
                     ],
@@ -725,17 +692,6 @@ class _LostDocumentStep2ViewState extends State<LostDocumentStep2View> {
                           label: 'Date de naissance',
                           isRequired: true,
                           suffixIcon: Icons.calendar_today_rounded,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: AppSizes.spaceSm - 2),
-                    Expanded(
-                      child: TextFormField(
-                        controller: _birthPlaceController,
-                        decoration: _ownerFieldDecoration(
-                          label: 'Lieu de naissance',
-                          hint: 'Entrez votre lieu de naissance',
-                          prefixIcon: Icons.location_city_rounded,
                         ),
                       ),
                     ),
@@ -931,7 +887,7 @@ class _LostDocumentStep2ViewState extends State<LostDocumentStep2View> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             const Text(
-              'Description ou précisions',
+              'Description complémentaire',
               style: TextStyle(
                 fontSize: AppSizes.fontSm,
                 fontWeight: FontWeight.w600,
@@ -954,7 +910,7 @@ class _LostDocumentStep2ViewState extends State<LostDocumentStep2View> {
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(
             hintText:
-                'Entrez des détails utiles (couleur, particularités, circonstances…)',
+                'Ex : Document en bon état, pochette bleue, perdu près du marché…',
             filled: true,
             fillColor: AppColors.inputFill,
             counterText: '',
