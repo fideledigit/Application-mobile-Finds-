@@ -32,7 +32,6 @@ class _ProfileViewState extends State<ProfileView> {
   late String _userEmail;
   late String _userPhone;
   late String _userAddress;
-  late int _reputationPoints;
 
   int _declarationsCount = 0;
   int _activeDeclarationsCount = 0;
@@ -155,7 +154,6 @@ class _ProfileViewState extends State<ProfileView> {
       _userEmail = FindsApiClient.userEmail;
       _userPhone = FindsApiClient.userPhone;
       _userAddress = FindsApiClient.userAddress;
-      _reputationPoints = FindsApiClient.userReputation;
     }
 
     if (mounted) {
@@ -845,38 +843,6 @@ class _ProfileViewState extends State<ProfileView> {
                     ),
                     overflow: TextOverflow.ellipsis,
                   ),
-                const SizedBox(height: AppSizes.spaceXxsm + 2),
-
-                // Reputation badge
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSizes.spaceXsm,
-                    vertical: 3,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.primarySoft,
-                    borderRadius: BorderRadius.circular(AppSizes.radiusSm),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(
-                        Icons.verified_rounded,
-                        size: AppSizes.iconXsm - 1,
-                        color: AppColors.primary,
-                      ),
-                      const SizedBox(width: AppSizes.spaceXxsm),
-                      Text(
-                        'Citoyen Vérifié • +$_reputationPoints Pts',
-                        style: const TextStyle(
-                          fontSize: AppSizes.fontXxsm + 0.5,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.primary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
               ],
             ),
           ),

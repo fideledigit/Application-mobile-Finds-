@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/api/graphql_client.dart';
 import '../../../core/api/graphql_queries.dart';
 import '../../../core/constants/app_colors.dart';
@@ -37,11 +38,13 @@ class _ChatConversationViewState extends State<ChatConversationView> {
   late String _contactName = widget.contactName;
   String? _otherUserId;
   String? _statut;
+  bool _alreadyEvaluated = false;
 
   @override
   void initState() {
     super.initState();
     _loadConversation(markRead: true);
+    _loadEvaluatedFlag();
     _pollTimer = Timer.periodic(
       const Duration(seconds: 10),
       (_) => _loadConversation(),
@@ -501,7 +504,38 @@ class _ChatConversationViewState extends State<ChatConversationView> {
     );
   }
 
+  /// Le serveur refuse (erreur interne) une 2e évaluation pour la même
+  /// conversation : on mémorise localement celles déjà évaluées.
+  static String _evalKey(String conversationId) =>
+      'evaluated_conversation_$conversationId';
+
+  Future<void> _loadEvaluatedFlag() async {
+    final prefs = await SharedPreferences.getInstance();
+    final done = prefs.getBool(_evalKey(widget.conversationId)) ?? false;
+    if (done && mounted) setState(() => _alreadyEvaluated = true);
+  }
+
   Widget _buildResolutionButton() {
+    if (_alreadyEvaluated) {
+      return const Padding(
+        padding: EdgeInsets.fromLTRB(16, 4, 16, 6),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.verified_rounded,
+                size: 18, color: AppColors.successDark),
+            SizedBox(width: 6),
+            Text(
+              'Restitution évaluée, merci !',
+              style: TextStyle(
+                color: AppColors.successDark,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ],
+        ),
+      );
+    }
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 6),
       child: SizedBox(
@@ -546,6 +580,7 @@ class _ChatConversationViewState extends State<ChatConversationView> {
         ),
       ),
     );
+    await _loadEvaluatedFlag();
     if (done == true && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -660,8 +695,29 @@ class _EvaluationSheetState extends State<_EvaluationSheet> {
     );
     if (!mounted) return;
     final data = res.data?['createEvaluation'];
-    if (data?['success'] == true) {
-      Navigator.of(context).pop(true);
+    final isServerError = res.exception?.graphqlErrors.any(
+          (e) => e.extensions?['code'] == 'INTERNAL_SERVER_ERROR',
+        ) ??
+        false;
+    if (data?['success'] == true || isServerError) {
+      // Succès, ou évaluation déjà enregistrée pour cette conversation
+      // (le serveur renvoie alors une erreur interne sur le doublon).
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(
+        _ChatConversationViewState._evalKey(widget.conversationId),
+        true,
+      );
+      if (!mounted) return;
+      if (isServerError) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Vous avez déjà évalué cette restitution.'),
+          ),
+        );
+        Navigator.of(context).pop(false);
+      } else {
+        Navigator.of(context).pop(true);
+      }
       return;
     }
     setState(() {
