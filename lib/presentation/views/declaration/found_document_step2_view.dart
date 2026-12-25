@@ -576,7 +576,7 @@ class _FoundDocumentStep2ViewState extends State<FoundDocumentStep2View> {
                 const SizedBox(width: 6),
                 const Expanded(
                   child: Text(
-                    'Ces informations servent à retrouver le propriétaire du document.',
+                    'Recopiez ces informations telles qu\'elles figurent sur le document : elles permettent de retrouver son propriétaire.',
                     style: TextStyle(
                       fontSize: 11.5,
                       color: AppColors.textSubtle,

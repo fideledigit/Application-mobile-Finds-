@@ -53,11 +53,9 @@ class _LostDocumentStep2ViewState extends State<LostDocumentStep2View> {
     _lossLocationController = TextEditingController(text: data.lossLocation);
     _descriptionController = TextEditingController(text: data.description);
     // Pré-rempli avec le numéro du profil, comme contact par défaut.
-    _phoneController = TextEditingController(
-      text: data.contactPhone.isNotEmpty
-          ? data.contactPhone
-          : (FindsApiClient.currentUser.value?['telephone'] as String? ?? ''),
-    );
+    // Vide par défaut (l'indication « +228 XXXXXXXX » reste visible) ;
+    // le numéro du profil est proposé via « Utiliser mon numéro ».
+    _phoneController = TextEditingController(text: data.contactPhone);
     _latitude = data.latitude;
     _longitude = data.longitude;
     _hasPhoto = data.photoName != null;
@@ -696,7 +694,7 @@ class _LostDocumentStep2ViewState extends State<LostDocumentStep2View> {
                 SizedBox(width: AppSizes.spaceXxsm + 2),
                 Expanded(
                   child: Text(
-                    'Ces informations servent à retrouver le propriétaire du document.',
+                    'Ces informations permettent de relier votre déclaration au document retrouvé par un autre citoyen.',
                     style: TextStyle(
                       fontSize: AppSizes.fontXxsm + 0.5,
                       color: AppColors.textSubtle,
@@ -913,6 +911,13 @@ class _LostDocumentStep2ViewState extends State<LostDocumentStep2View> {
 
   /// Section « Contact » : numéro joignable par la personne qui trouve
   /// le document (enregistré sur le profil à la publication).
+  /// Numéro enregistré sur le profil (normalisé), ou chaîne vide.
+  String get _profilePhone {
+    final raw = FindsApiClient.currentUser.value?['telephone'] as String?;
+    if (raw == null || !isValidPhone(raw)) return '';
+    return normalizePhone(raw);
+  }
+
   Widget _buildContactFields() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -931,6 +936,7 @@ class _LostDocumentStep2ViewState extends State<LostDocumentStep2View> {
           maxLength: 20,
           autovalidateMode: AutovalidateMode.onUserInteraction,
           validator: validatePhone,
+          onChanged: (_) => setState(() {}),
           decoration: InputDecoration(
             hintText: '+228 XXXXXXXX',
             counterText: '',
@@ -948,6 +954,25 @@ class _LostDocumentStep2ViewState extends State<LostDocumentStep2View> {
             ),
           ),
         ),
+        if (_profilePhone.isNotEmpty &&
+            normalizePhone(_phoneController.text) != _profilePhone)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: () =>
+                  setState(() => _phoneController.text = _profilePhone),
+              icon: const Icon(Icons.person_rounded, size: 16),
+              label: Text('Utiliser mon numéro ($_profilePhone)'),
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.primary,
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                textStyle: const TextStyle(
+                  fontSize: AppSizes.fontXsm,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ),
         const SizedBox(height: AppSizes.spaceXsm),
         const Row(
           crossAxisAlignment: CrossAxisAlignment.start,
