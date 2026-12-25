@@ -674,34 +674,7 @@ class _LostDocumentStep2ViewState extends State<LostDocumentStep2View> {
             ),
           ),
 
-          // Pied de carte : réassurance RGPD
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSizes.spaceMd - 2,
-              AppSizes.spaceXxsm,
-              AppSizes.spaceMd - 2,
-              AppSizes.spaceSm,
-            ),
-            child: const Row(
-              children: [
-                Icon(
-                  Icons.verified_user_rounded,
-                  size: AppSizes.iconSm - 5,
-                  color: AppColors.primary,
-                ),
-                SizedBox(width: AppSizes.spaceXxsm + 2),
-                Expanded(
-                  child: Text(
-                    'Ces informations permettent de relier votre déclaration au document retrouvé par un autre citoyen.',
-                    style: TextStyle(
-                      fontSize: AppSizes.fontXxsm + 0.5,
-                      color: AppColors.textSubtle,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
+          const SizedBox(height: AppSizes.spaceSm),
         ],
       ),
     );
