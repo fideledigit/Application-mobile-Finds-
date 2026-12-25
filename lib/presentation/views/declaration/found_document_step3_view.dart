@@ -131,6 +131,8 @@ class _FoundDocumentStep3ViewState extends State<FoundDocumentStep3View> {
                 : null,
             'ville': place.ville,
             'quartier': place.quartier,
+            'latitude': dec.latitude,
+            'longitude': dec.longitude,
             'source': 'MOBILE',
             'photoUrl': photoUrl,
           },
@@ -964,37 +966,6 @@ class _FoundDocumentStep3ViewState extends State<FoundDocumentStep3View> {
                       const SizedBox(height: 2),
                       Text(
                         '${widget.declaration.lastName} ${widget.declaration.firstName}',
-                        style: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: AppColors.inputFill,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'Né(e) le',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: AppColors.textSubtle,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        widget.declaration.birthDate,
                         style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.bold,

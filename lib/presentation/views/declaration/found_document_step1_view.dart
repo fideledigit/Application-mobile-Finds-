@@ -17,6 +17,8 @@ class FoundDeclarationModel {
   String birthPlace;
   String foundDate;
   String foundLocation;
+  double? latitude;
+  double? longitude;
   String description;
   String? photoName;
   Uint8List? photoBytes;
@@ -34,6 +36,8 @@ class FoundDeclarationModel {
     this.birthPlace = '',
     this.foundDate = '',
     this.foundLocation = '',
+    this.latitude,
+    this.longitude,
     this.description = '',
     this.photoName,
     this.photoBytes,

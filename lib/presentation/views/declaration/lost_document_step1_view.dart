@@ -17,6 +17,9 @@ class LostDeclarationModel {
   String birthPlace;
   String lossDate;
   String lossLocation;
+  double? latitude;
+  double? longitude;
+  String contactPhone;
   String description;
   String? photoName;
   Uint8List? photoBytes;
@@ -34,6 +37,9 @@ class LostDeclarationModel {
     this.birthPlace = '',
     this.lossDate = '',
     this.lossLocation = '',
+    this.latitude,
+    this.longitude,
+    this.contactPhone = '',
     this.description = '',
     this.photoName,
     this.photoBytes,

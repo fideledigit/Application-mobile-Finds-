@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import '../../widgets/city_picker_sheet.dart';
+import '../../widgets/map_location_picker.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_sizes.dart';
 import '../../../core/services/photo_service.dart';
@@ -26,11 +27,12 @@ class _FoundDocumentStep2ViewState extends State<FoundDocumentStep2View> {
 
   late final TextEditingController _lastNameController;
   late final TextEditingController _firstNameController;
-  late final TextEditingController _birthDateController;
   late final TextEditingController _birthPlaceController;
   late final TextEditingController _foundDateController;
   late final TextEditingController _foundLocationController;
   late final TextEditingController _descriptionController;
+  double? _latitude;
+  double? _longitude;
 
   bool _hasPhoto = false;
   String _photoName = '';
@@ -43,11 +45,12 @@ class _FoundDocumentStep2ViewState extends State<FoundDocumentStep2View> {
     final data = widget.declaration;
     _lastNameController = TextEditingController(text: data.lastName);
     _firstNameController = TextEditingController(text: data.firstName);
-    _birthDateController = TextEditingController(text: data.birthDate);
     _birthPlaceController = TextEditingController(text: data.birthPlace);
     _foundDateController = TextEditingController(text: data.foundDate);
     _foundLocationController = TextEditingController(text: data.foundLocation);
     _descriptionController = TextEditingController(text: data.description);
+    _latitude = data.latitude;
+    _longitude = data.longitude;
     _hasPhoto = data.photoName != null;
     if (data.photoName != null) {
       _photoName = data.photoName!;
@@ -62,7 +65,6 @@ class _FoundDocumentStep2ViewState extends State<FoundDocumentStep2View> {
     _syncDeclaration();
     _lastNameController.dispose();
     _firstNameController.dispose();
-    _birthDateController.dispose();
     _birthPlaceController.dispose();
     _foundDateController.dispose();
     _foundLocationController.dispose();
@@ -75,10 +77,11 @@ class _FoundDocumentStep2ViewState extends State<FoundDocumentStep2View> {
     widget.declaration
       ..lastName = _lastNameController.text.trim()
       ..firstName = _firstNameController.text.trim()
-      ..birthDate = _birthDateController.text.trim()
       ..birthPlace = _birthPlaceController.text.trim()
       ..foundDate = _foundDateController.text.trim()
       ..foundLocation = _foundLocationController.text.trim()
+      ..latitude = _latitude
+      ..longitude = _longitude
       ..description = _descriptionController.text.trim()
       ..photoName = _hasPhoto ? _photoName : null
       ..photoBytes = _hasPhoto ? _photoBytes : null
@@ -556,26 +559,6 @@ class _FoundDocumentStep2ViewState extends State<FoundDocumentStep2View> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    Expanded(
-                      child: TextFormField(
-                        controller: _birthDateController,
-                        readOnly: true,
-                        onTap: () => _pickDate(_birthDateController),
-                        validator: (v) => v == null || v.trim().isEmpty
-                            ? 'Champ requis'
-                            : null,
-                        decoration: _ownerFieldDecoration(
-                          label: 'Date de naissance',
-                          isRequired: true,
-                          suffixIcon: Icons.calendar_today_rounded,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
               ],
             ),
           ),
@@ -769,6 +752,15 @@ class _FoundDocumentStep2ViewState extends State<FoundDocumentStep2View> {
               ),
             ),
           ),
+        ),
+        MapLocationLink(
+          latitude: _latitude,
+          longitude: _longitude,
+          cityName: _foundLocationController.text,
+          onChanged: (lat, lng) => setState(() {
+            _latitude = lat;
+            _longitude = lng;
+          }),
         ),
       ],
     );

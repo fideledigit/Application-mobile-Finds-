@@ -477,6 +477,17 @@ class GraphQLQueries {
     }
   ''';
 
+  /// Villes avec leurs coordonnées (centrage de la carte de position)
+  static const String villesCoordsQuery = r'''
+    query VillesCoords {
+      villes {
+        nom
+        latitude
+        longitude
+      }
+    }
+  ''';
+
   // ===================================================================
   // 9. DÉTAIL MATCH & RÉSOLUTION
   // ===================================================================

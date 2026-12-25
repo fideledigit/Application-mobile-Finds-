@@ -137,6 +137,8 @@ class _LostDocumentStep3ViewState extends State<LostDocumentStep3View> {
                 : null,
             'ville': place.ville,
             'quartier': place.quartier,
+            'latitude': dec.latitude,
+            'longitude': dec.longitude,
             'source': 'MOBILE',
             'photoUrl': photoUrl,
           },
@@ -165,6 +167,7 @@ class _LostDocumentStep3ViewState extends State<LostDocumentStep3View> {
       serverReference =
           'DEC-${DateTime.now().millisecondsSinceEpoch.toString().substring(7)}';
       FindsApiClient.declarationsRevision.value++;
+      await _saveContactPhone(dec.contactPhone);
     } catch (e) {
       debugPrint('[LostDocumentStep3] Exception publication GraphQL: $e');
       if (mounted) setState(() => _isPublishing = false);
@@ -181,6 +184,27 @@ class _LostDocumentStep3ViewState extends State<LostDocumentStep3View> {
     });
 
     _showSuccessDialog(serverReference);
+  }
+
+  /// Le serveur ne stocke pas de téléphone sur la déclaration : le numéro
+  /// de contact est enregistré sur le profil (champ `telephone`), qui est
+  /// celui communiqué à la personne ayant trouvé le document.
+  Future<void> _saveContactPhone(String phone) async {
+    if (phone.isEmpty) return;
+    final current = FindsApiClient.currentUser.value?['telephone'] as String?;
+    if (current == phone) return;
+    final res = await FindsApiClient.mutate(
+      GraphQLQueries.updateUserMutation,
+      variables: {
+        'input': {'telephone': phone},
+      },
+    );
+    if (res.data?['updateUser']?['success'] == true) {
+      await FindsApiClient.updateCurrentUser({'telephone': phone});
+    } else {
+      debugPrint('[LostDocumentStep3] Téléphone non enregistré : '
+          '${res.exception ?? res.data}');
+    }
   }
 
   void _showSuccessDialog([String reference = '']) {
@@ -969,38 +993,6 @@ class _LostDocumentStep3ViewState extends State<LostDocumentStep3View> {
                       const SizedBox(height: 2),
                       Text(
                         '${widget.declaration.lastName} ${widget.declaration.firstName}',
-                        style: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.textStrong,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: AppColors.inputFill,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'Né(e) le',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: AppColors.textSubtle,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        widget.declaration.birthDate,
                         style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.bold,

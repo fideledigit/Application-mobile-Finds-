@@ -2,6 +2,9 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import '../../widgets/city_picker_sheet.dart';
+import '../../widgets/map_location_picker.dart';
+import '../../../core/api/graphql_client.dart';
+import '../../../core/utils/phone_utils.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_sizes.dart';
 import '../../../core/services/photo_service.dart';
@@ -26,11 +29,13 @@ class _LostDocumentStep2ViewState extends State<LostDocumentStep2View> {
 
   late final TextEditingController _lastNameController;
   late final TextEditingController _firstNameController;
-  late final TextEditingController _birthDateController;
   late final TextEditingController _birthPlaceController;
   late final TextEditingController _lossDateController;
   late final TextEditingController _lossLocationController;
   late final TextEditingController _descriptionController;
+  late final TextEditingController _phoneController;
+  double? _latitude;
+  double? _longitude;
 
   bool _hasPhoto = false;
   String _photoName = '';
@@ -43,11 +48,18 @@ class _LostDocumentStep2ViewState extends State<LostDocumentStep2View> {
     final data = widget.declaration;
     _lastNameController = TextEditingController(text: data.lastName);
     _firstNameController = TextEditingController(text: data.firstName);
-    _birthDateController = TextEditingController(text: data.birthDate);
     _birthPlaceController = TextEditingController(text: data.birthPlace);
     _lossDateController = TextEditingController(text: data.lossDate);
     _lossLocationController = TextEditingController(text: data.lossLocation);
     _descriptionController = TextEditingController(text: data.description);
+    // Pré-rempli avec le numéro du profil, comme contact par défaut.
+    _phoneController = TextEditingController(
+      text: data.contactPhone.isNotEmpty
+          ? data.contactPhone
+          : (FindsApiClient.currentUser.value?['telephone'] as String? ?? ''),
+    );
+    _latitude = data.latitude;
+    _longitude = data.longitude;
     _hasPhoto = data.photoName != null;
     if (data.photoName != null) {
       _photoName = data.photoName!;
@@ -62,11 +74,11 @@ class _LostDocumentStep2ViewState extends State<LostDocumentStep2View> {
     _syncDeclaration();
     _lastNameController.dispose();
     _firstNameController.dispose();
-    _birthDateController.dispose();
     _birthPlaceController.dispose();
     _lossDateController.dispose();
     _lossLocationController.dispose();
     _descriptionController.dispose();
+    _phoneController.dispose();
     super.dispose();
   }
 
@@ -75,10 +87,12 @@ class _LostDocumentStep2ViewState extends State<LostDocumentStep2View> {
     widget.declaration
       ..lastName = _lastNameController.text.trim()
       ..firstName = _firstNameController.text.trim()
-      ..birthDate = _birthDateController.text.trim()
       ..birthPlace = _birthPlaceController.text.trim()
       ..lossDate = _lossDateController.text.trim()
       ..lossLocation = _lossLocationController.text.trim()
+      ..latitude = _latitude
+      ..longitude = _longitude
+      ..contactPhone = normalizePhone(_phoneController.text)
       ..description = _descriptionController.text.trim()
       ..photoName = _hasPhoto ? _photoName : null
       ..photoBytes = _hasPhoto ? _photoBytes : null
@@ -597,7 +611,7 @@ class _LostDocumentStep2ViewState extends State<LostDocumentStep2View> {
                       ),
                       SizedBox(height: 2),
                       Text(
-                        'Nom, prénom et date de naissance',
+                        'Nom et prénom(s)',
                         style: TextStyle(
                           fontSize: AppSizes.fontXxsm + 1.5,
                           color: AppColors.textSubtle,
@@ -647,26 +661,6 @@ class _LostDocumentStep2ViewState extends State<LostDocumentStep2View> {
                           label: 'Prénom(s)',
                           isRequired: true,
                           prefixIcon: Icons.badge_rounded,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppSizes.spaceSm),
-                Row(
-                  children: [
-                    Expanded(
-                      child: TextFormField(
-                        controller: _birthDateController,
-                        readOnly: true,
-                        onTap: () => _pickDate(_birthDateController),
-                        validator: (v) => v == null || v.trim().isEmpty
-                            ? 'Champ requis'
-                            : null,
-                        decoration: _ownerFieldDecoration(
-                          label: 'Date de naissance',
-                          isRequired: true,
-                          suffixIcon: Icons.calendar_today_rounded,
                         ),
                       ),
                     ),
@@ -845,6 +839,50 @@ class _LostDocumentStep2ViewState extends State<LostDocumentStep2View> {
             ),
             prefixIcon: const Icon(
               Icons.location_on_rounded,
+              color: AppColors.primary,
+              size: AppSizes.iconMd,
+            ),
+            filled: true,
+            fillColor: AppColors.inputFill,
+            contentPadding: AppSizes.paddingInput,
+            border: OutlineInputBorder(
+              borderRadius: AppSizes.borderRadiusSm,
+              borderSide: BorderSide.none,
+            ),
+          ),
+        ),
+        MapLocationLink(
+          latitude: _latitude,
+          longitude: _longitude,
+          cityName: _lossLocationController.text,
+          onChanged: (lat, lng) => setState(() {
+            _latitude = lat;
+            _longitude = lng;
+          }),
+        ),
+        const SizedBox(height: AppSizes.spaceMd - 2),
+        const Text(
+          'Numéro de téléphone de contact *',
+          style: TextStyle(
+            fontSize: AppSizes.fontSm,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: AppSizes.spaceXxsm + 2),
+        TextFormField(
+          controller: _phoneController,
+          keyboardType: TextInputType.phone,
+          maxLength: 20,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          validator: validatePhone,
+          decoration: InputDecoration(
+            hintText: '+228 XX XX XX XX',
+            helperText:
+                'Ce numéro sera visible par la personne qui a trouvé votre document',
+            helperMaxLines: 2,
+            counterText: '',
+            prefixIcon: const Icon(
+              Icons.phone_rounded,
               color: AppColors.primary,
               size: AppSizes.iconMd,
             ),
