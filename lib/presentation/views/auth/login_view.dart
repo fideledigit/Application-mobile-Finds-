@@ -10,6 +10,7 @@ import '../home/main_screen.dart';
 import '../onboarding/onboarding_view.dart';
 import 'forgot_password_view.dart';
 import 'register_view.dart';
+import '../../../core/utils/email_utils.dart';
 
 /// Écran de Connexion (Login) de l'application Finds
 class LoginView extends StatefulWidget {
@@ -301,18 +302,8 @@ class _LoginViewState extends State<LoginView> {
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
                   prefixIcon: Icons.mail_outline_rounded,
-                  validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
-                      return 'Veuillez saisir votre adresse e-mail';
-                    }
-                    final emailRegex = RegExp(
-                      r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
-                    );
-                    if (!emailRegex.hasMatch(value.trim())) {
-                      return 'Veuillez saisir une adresse e-mail valide';
-                    }
-                    return null;
-                  },
+                  validator: validateEmail,
+                  autovalidateMode: AutovalidateMode.onUserInteraction,
                 ),
 
                 const SizedBox(height: 20),

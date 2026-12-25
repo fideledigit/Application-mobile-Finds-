@@ -18,6 +18,7 @@ class CustomTextField extends StatelessWidget {
   final bool enabled;
   final List<TextInputFormatter>? inputFormatters;
   final TextCapitalization textCapitalization;
+  final AutovalidateMode? autovalidateMode;
 
   const CustomTextField({
     super.key,
@@ -34,6 +35,7 @@ class CustomTextField extends StatelessWidget {
     this.enabled = true,
     this.inputFormatters,
     this.textCapitalization = TextCapitalization.none,
+    this.autovalidateMode,
   });
 
   @override
@@ -73,6 +75,7 @@ class CustomTextField extends StatelessWidget {
           obscureText: obscureText,
           enabled: enabled,
           validator: validator,
+          autovalidateMode: autovalidateMode,
           onChanged: onChanged,
           inputFormatters: inputFormatters,
           textCapitalization: textCapitalization,

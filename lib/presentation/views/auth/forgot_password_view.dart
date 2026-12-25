@@ -4,6 +4,7 @@ import '../../../core/constants/app_sizes.dart';
 import '../../widgets/app_back_button.dart';
 import '../../widgets/custom_text_field.dart';
 import 'reset_password_view.dart';
+import '../../../core/utils/email_utils.dart';
 
 /// Page 4 & 5 : Mot de passe oublié & Confirmation d'envoi
 class ForgotPasswordView extends StatefulWidget {
@@ -276,16 +277,8 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
             controller: _emailController,
             keyboardType: TextInputType.emailAddress,
             prefixIcon: Icons.mail_outline_rounded,
-            validator: (value) {
-              if (value == null || value.trim().isEmpty) {
-                return 'Veuillez saisir votre adresse e-mail';
-              }
-              final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
-              if (!emailRegex.hasMatch(value.trim())) {
-                return 'Veuillez saisir une adresse e-mail valide';
-              }
-              return null;
-            },
+            validator: validateEmail,
+                  autovalidateMode: AutovalidateMode.onUserInteraction,
           ),
 
           const SizedBox(height: 24),

@@ -9,6 +9,7 @@ import '../../widgets/logo_findmydoc.dart';
 import '../home/main_screen.dart';
 import 'login_view.dart';
 import '../../../core/utils/name_utils.dart';
+import '../../../core/utils/email_utils.dart';
 
 /// Écran d'Inscription (Créer un compte) de l'application Finds
 class RegisterView extends StatefulWidget {
@@ -352,18 +353,8 @@ class _RegisterViewState extends State<RegisterView> {
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
                   prefixIcon: Icons.mail_outline_rounded,
-                  validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
-                      return 'Veuillez saisir votre adresse e-mail';
-                    }
-                    final emailRegex = RegExp(
-                      r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
-                    );
-                    if (!emailRegex.hasMatch(value.trim())) {
-                      return 'Veuillez saisir une adresse e-mail valide';
-                    }
-                    return null;
-                  },
+                  validator: validateEmail,
+                  autovalidateMode: AutovalidateMode.onUserInteraction,
                 ),
 
                 const SizedBox(height: 18),
