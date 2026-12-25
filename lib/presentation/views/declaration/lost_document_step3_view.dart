@@ -1073,6 +1073,36 @@ class _LostDocumentStep3ViewState extends State<LostDocumentStep3View> {
                     ),
                   ],
                 ),
+                if (widget.declaration.contactPhone.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.phone_rounded,
+                        size: 18,
+                        color: AppColors.primary,
+                      ),
+                      const SizedBox(width: 8),
+                      const Text(
+                        'Contact : ',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: AppColors.textSubtle,
+                        ),
+                      ),
+                      Expanded(
+                        child: Text(
+                          widget.declaration.contactPhone,
+                          style: const TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.textStrong,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ],
             ),
           ),

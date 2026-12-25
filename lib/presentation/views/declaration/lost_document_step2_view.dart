@@ -230,6 +230,14 @@ class _LostDocumentStep2ViewState extends State<LostDocumentStep2View> {
                       ),
                       const SizedBox(height: AppSizes.spaceMd),
 
+                      // SECTION : Contact
+                      _buildSectionCard(
+                        title: 'Contact',
+                        icon: Icons.phone_in_talk_rounded,
+                        children: [_buildContactFields()],
+                      ),
+                      const SizedBox(height: AppSizes.spaceMd),
+
                       // SECTION 3: Document Photo (Optional)
                       _buildSectionCard(
                         title: 'Photo du document',
@@ -861,41 +869,6 @@ class _LostDocumentStep2ViewState extends State<LostDocumentStep2View> {
           }),
         ),
         const SizedBox(height: AppSizes.spaceMd - 2),
-        const Text(
-          'Numéro de téléphone de contact *',
-          style: TextStyle(
-            fontSize: AppSizes.fontSm,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        const SizedBox(height: AppSizes.spaceXxsm + 2),
-        TextFormField(
-          controller: _phoneController,
-          keyboardType: TextInputType.phone,
-          maxLength: 20,
-          autovalidateMode: AutovalidateMode.onUserInteraction,
-          validator: validatePhone,
-          decoration: InputDecoration(
-            hintText: '+228 XX XX XX XX',
-            helperText:
-                'Ce numéro sera visible par la personne qui a trouvé votre document',
-            helperMaxLines: 2,
-            counterText: '',
-            prefixIcon: const Icon(
-              Icons.phone_rounded,
-              color: AppColors.primary,
-              size: AppSizes.iconMd,
-            ),
-            filled: true,
-            fillColor: AppColors.inputFill,
-            contentPadding: AppSizes.paddingInput,
-            border: OutlineInputBorder(
-              borderRadius: AppSizes.borderRadiusSm,
-              borderSide: BorderSide.none,
-            ),
-          ),
-        ),
-        const SizedBox(height: AppSizes.spaceMd - 2),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -933,6 +906,69 @@ class _LostDocumentStep2ViewState extends State<LostDocumentStep2View> {
               borderSide: BorderSide.none,
             ),
           ),
+        ),
+      ],
+    );
+  }
+
+  /// Section « Contact » : numéro joignable par la personne qui trouve
+  /// le document (enregistré sur le profil à la publication).
+  Widget _buildContactFields() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Numéro de téléphone *',
+          style: TextStyle(
+            fontSize: AppSizes.fontSm,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: AppSizes.spaceXxsm + 2),
+        TextFormField(
+          controller: _phoneController,
+          keyboardType: TextInputType.phone,
+          maxLength: 20,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          validator: validatePhone,
+          decoration: InputDecoration(
+            hintText: '+228 XXXXXXXX',
+            counterText: '',
+            prefixIcon: const Icon(
+              Icons.phone_rounded,
+              color: AppColors.primary,
+              size: AppSizes.iconMd,
+            ),
+            filled: true,
+            fillColor: AppColors.inputFill,
+            contentPadding: AppSizes.paddingInput,
+            border: OutlineInputBorder(
+              borderRadius: AppSizes.borderRadiusSm,
+              borderSide: BorderSide.none,
+            ),
+          ),
+        ),
+        const SizedBox(height: AppSizes.spaceXsm),
+        const Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(
+              Icons.info_outline_rounded,
+              size: AppSizes.iconSm - 5,
+              color: AppColors.primary,
+            ),
+            SizedBox(width: AppSizes.spaceXxsm + 2),
+            Expanded(
+              child: Text(
+                'Ce numéro sera visible par la personne qui a trouvé votre '
+                'document, pour qu\'elle puisse vous joindre.',
+                style: TextStyle(
+                  fontSize: AppSizes.fontXxsm + 0.5,
+                  color: AppColors.textSubtle,
+                ),
+              ),
+            ),
+          ],
         ),
       ],
     );
